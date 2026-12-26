@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
       --primary: #1e3a8a;
@@ -15,7 +15,6 @@
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
       --border: #e2e8f0;
     }
 
@@ -43,7 +42,7 @@
     }
 
     header h1 {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       margin-bottom: 0.35rem;
     }
@@ -99,105 +98,62 @@
       background-color: rgba(255, 255, 255, 0.25);
     }
 
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background-color: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .tool-btn {
-      background-color: #f8fafc;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .tool-btn:hover:not(:disabled) {
-      background-color: #e2e8f0;
-    }
-
-    .tool-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .page-info {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--primary);
-      background: #eff6ff;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid #bfdbfe;
-    }
-
-    .page-input {
-      width: 52px;
-      text-align: center;
-      border: 1px solid #93c5fd;
-      border-radius: 6px;
-      padding: 0.2rem;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--primary);
-      background: #fff;
-    }
-
     main {
       flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem 0.75rem 2rem;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 1.25rem 0.75rem 2rem;
-      overflow-x: auto;
+      gap: 0.75rem;
     }
 
-    .viewer-wrapper {
+    .viewer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       background: var(--card);
-      padding: 0.75rem;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .reload-btn {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .reload-btn:hover {
+      background: #dbeafe;
+    }
+
+    .viewer-container {
+      background: var(--card);
       border-radius: 12px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-      max-width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 400px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 78vh;
+      min-height: 520px;
     }
 
-    #pdf-canvas {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
+    #pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
       display: block;
-    }
-
-    .status-msg {
-      padding: 2rem;
-      text-align: center;
-      color: var(--muted);
-      font-weight: 700;
-      line-height: 1.8;
-    }
-
-    .error-msg {
-      color: #b91c1c;
     }
 
     footer {
@@ -211,45 +167,49 @@
     .contact-title {
       font-size: 0.95rem;
       color: #94a3b8;
-      margin-bottom: 0.85rem;
+      margin-bottom: 1rem;
       font-weight: 700;
     }
 
-    .social-links {
+    .social-icons {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 1.15rem;
       margin-bottom: 1.25rem;
     }
 
-    .social-btn {
+    .icon-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
+      justify-content: center;
+      font-size: 1.55rem;
       text-decoration: none;
-      color: #fff;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    .social-btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.92;
+    .icon-btn:hover {
+      transform: translateY(-3px) scale(1.06);
     }
 
-    .social-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
+    .icon-whatsapp {
+      background-color: #25d366;
+      color: #ffffff;
     }
 
-    .whatsapp { background-color: #25d366; color: #052e16; }
-    .snapchat { background-color: #fffc00; color: #0f172a; }
-    .youtube  { background-color: #ff0000; color: #ffffff; }
+    .icon-snapchat {
+      background-color: #fffc00;
+      color: #0f172a;
+    }
+
+    .icon-youtube {
+      background-color: #ff0000;
+      color: #ffffff;
+    }
 
     .copyright {
       font-size: 0.95rem;
@@ -261,8 +221,7 @@
 
     @media (max-width: 600px) {
       header h1 { font-size: 1.3rem; }
-      .toolbar { gap: 0.45rem; }
-      .tool-btn { padding: 0.4rem 0.65rem; font-size: 0.85rem; }
+      .viewer-container { height: 72vh; min-height: 460px; }
     }
   </style>
 </head>
@@ -272,53 +231,42 @@
     <h1>ملزمة رياضيات الصف السادس الابتدائي</h1>
     <p>الفصل الدراسي الأول — تصفح مباشر وتحميل بصيغة PDF</p>
     <div class="header-actions">
-      <a id="download-btn" href="math6.pdf" download="ملزمة_رياضيات_سادس_ف١.pdf" class="btn btn-download">
+      <a href="math6.pdf" download="ملزمة_رياضيات_سادس_ف١.pdf" class="btn btn-download">
+        <i class="fa-solid fa-download"></i>
         تحميل الملزمة (PDF)
       </a>
       <a href="math6.pdf" target="_blank" rel="noopener" class="btn btn-open">
+        <i class="fa-solid fa-up-right-from-square"></i>
         فتح في نافذة مستقلة
       </a>
     </div>
   </header>
 
-  <nav class="toolbar" aria-label="أدوات تصفح الملزمة">
-    <button id="prev-page" class="tool-btn" disabled>السابقة</button>
-
-    <div class="page-info">
-      <span>صفحة</span>
-      <input id="page-input" class="page-input" type="number" min="1" value="1" aria-label="رقم الصفحة" />
-      <span>من</span>
-      <span id="page-count">—</span>
+  <main>
+    <div class="viewer-bar">
+      <span>تصفح الملزمة مباشرة بالأسفل</span>
+      <button id="reload-viewer" class="reload-btn" type="button">
+        <i class="fa-solid fa-rotate-right"></i>
+        تحديث العرض
+      </button>
     </div>
 
-    <button id="next-page" class="tool-btn" disabled>التالية</button>
-    <button id="zoom-in" class="tool-btn" title="تكبير">تكبير +</button>
-    <button id="zoom-out" class="tool-btn" title="تصغير">تصغير -</button>
-  </nav>
-
-  <main>
-    <div class="viewer-wrapper">
-      <div id="status" class="status-msg">جارٍ تحميل الملزمة...</div>
-      <canvas id="pdf-canvas" style="display: none;"></canvas>
+    <div class="viewer-container">
+      <iframe id="pdf-frame" title="عرض ملزمة رياضيات الصف السادس"></iframe>
     </div>
   </main>
 
   <footer>
     <div class="contact-title">للتواصل والمتابعة</div>
-    <div class="social-links">
-      <a href="https://wa.me/966566996166" target="_blank" rel="noopener" class="social-btn whatsapp">
-        <svg viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.78 1.52 5.33L2 22l4.82-1.48A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.13c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.47.27-.29.6-.36.8-.36h.58c.18 0 .43-.07.68.52.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.16 1.41z"/></svg>
-        واتساب
+    <div class="social-icons">
+      <a href="https://wa.me/966566996166" target="_blank" rel="noopener" class="icon-btn icon-whatsapp" aria-label="واتساب" title="واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
       </a>
-
-      <a href="https://snapchat.com/t/qhqHlNzP" target="_blank" rel="noopener" class="social-btn snapchat">
-        <svg viewBox="0 0 24 24"><path d="M12.06 2c-3.32 0-5.45 2.23-5.45 5.47 0 .82.12 1.66.22 2.24-.22.09-.47.14-.72.14-.33 0-.69-.1-.97-.24a.68.68 0 0 0-.31-.08c-.34 0-.62.25-.66.58-.04.35.18.67.57.82.78.3 1.47.62 1.72 1.03.16.26.07.64-.13 1.05-.65 1.34-2.06 2.52-3.79 2.81-.34.06-.58.35-.56.69.03.34.3.61.65.65.94.12 1.69.28 2.18.51.14.07.23.22.25.43.05.45.28.9.76.96.52.07 1.12-.08 1.84-.08.78 0 1.49.18 2.15.65.72.51 1.46.79 2.29.79.82 0 1.56-.28 2.28-.79.66-.47 1.37-.65 2.15-.65.72 0 1.32.15 1.84.08.48-.06.71-.51.76-.96.02-.21.11-.36.25-.43.49-.23 1.24-.39 2.18-.51.35-.04.62-.31.65-.65.02-.34-.22-.63-.56-.69-1.73-.29-3.14-1.47-3.79-2.81-.2-.41-.29-.79-.13-1.05.25-.41.94-.73 1.72-1.03.39-.15.61-.47.57-.82a.66.66 0 0 0-.66-.58.68.68 0 0 0-.31.08c-.28.14-.64.24-.97.24-.25 0-.5-.05-.72-.14.1-.58.22-1.42.22-2.24C17.51 4.23 15.38 2 12.06 2z"/></svg>
-        سناب شات
+      <a href="https://snapchat.com/t/qhqHlNzP" target="_blank" rel="noopener" class="icon-btn icon-snapchat" aria-label="سناب شات" title="سناب شات">
+        <i class="fa-brands fa-snapchat"></i>
       </a>
-
-      <a href="https://youtube.com/@salman_aljnidi?si=WBhR-7JYibvkdJT7" target="_blank" rel="noopener" class="social-btn youtube">
-        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z"/></svg>
-        يوتيوب
+      <a href="https://youtube.com/@salman_aljnidi?si=WBhR-7JYibvkdJT7" target="_blank" rel="noopener" class="icon-btn icon-youtube" aria-label="يوتيوب" title="يوتيوب">
+        <i class="fa-brands fa-youtube"></i>
       </a>
     </div>
 
@@ -328,117 +276,16 @@
   </footer>
 
   <script>
-    const PDF_URL = 'math6.pdf';
+    const frame = document.getElementById('pdf-frame');
+    const pdfFullUrl = new URL('math6.pdf', window.location.href).href;
+    const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(pdfFullUrl);
 
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-    let pdfDoc = null;
-    let pageNum = 1;
-    let pageRendering = false;
-    let pageNumPending = null;
-    let scale = 1.25;
-
-    const canvas = document.getElementById('pdf-canvas');
-    const ctx = canvas.getContext('2d');
-    const statusEl = document.getElementById('status');
-    const pageCountEl = document.getElementById('page-count');
-    const pageInputEl = document.getElementById('page-input');
-    const prevBtn = document.getElementById('prev-page');
-    const nextBtn = document.getElementById('next-page');
-
-    function toArabicDigits(num) {
-      return num.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    function loadViewer() {
+      frame.src = viewerUrl;
     }
 
-    function renderPage(num) {
-      pageRendering = true;
-      pdfDoc.getPage(num).then(page => {
-        const outputScale = window.devicePixelRatio || 1;
-        const viewport = page.getViewport({ scale });
-
-        canvas.width = Math.floor(viewport.width * outputScale);
-        canvas.height = Math.floor(viewport.height * outputScale);
-        canvas.style.width = Math.floor(viewport.width) + 'px';
-        canvas.style.height = Math.floor(viewport.height) + 'px';
-
-        const transform = outputScale !== 1
-          ? [outputScale, 0, 0, outputScale, 0, 0]
-          : null;
-
-        const renderTask = page.render({
-          canvasContext: ctx,
-          transform,
-          viewport
-        });
-
-        renderTask.promise.then(() => {
-          pageRendering = false;
-          if (pageNumPending !== null) {
-            renderPage(pageNumPending);
-            pageNumPending = null;
-          }
-        });
-      });
-
-      pageInputEl.value = num;
-      prevBtn.disabled = num <= 1;
-      nextBtn.disabled = num >= pdfDoc.numPages;
-    }
-
-    function queueRenderPage(num) {
-      if (pageRendering) {
-        pageNumPending = num;
-      } else {
-        renderPage(num);
-      }
-    }
-
-    prevBtn.addEventListener('click', () => {
-      if (pageNum <= 1) return;
-      pageNum--;
-      queueRenderPage(pageNum);
-    });
-
-    nextBtn.addEventListener('click', () => {
-      if (!pdfDoc || pageNum >= pdfDoc.numPages) return;
-      pageNum++;
-      queueRenderPage(pageNum);
-    });
-
-    pageInputEl.addEventListener('change', () => {
-      if (!pdfDoc) return;
-      let target = parseInt(pageInputEl.value, 10);
-      if (isNaN(target) || target < 1) target = 1;
-      if (target > pdfDoc.numPages) target = pdfDoc.numPages;
-      pageNum = target;
-      queueRenderPage(pageNum);
-    });
-
-    document.getElementById('zoom-in').addEventListener('click', () => {
-      if (!pdfDoc || scale >= 2.5) return;
-      scale += 0.2;
-      queueRenderPage(pageNum);
-    });
-
-    document.getElementById('zoom-out').addEventListener('click', () => {
-      if (!pdfDoc || scale <= 0.6) return;
-      scale -= 0.2;
-      queueRenderPage(pageNum);
-    });
-
-    pdfjsLib.getDocument(PDF_URL).promise.then(pdf => {
-      pdfDoc = pdf;
-      pageCountEl.textContent = toArabicDigits(pdf.numPages);
-      pageInputEl.max = pdf.numPages;
-      statusEl.style.display = 'none';
-      canvas.style.display = 'block';
-      renderPage(pageNum);
-    }).catch(() => {
-      statusEl.classList.add('error-msg');
-      statusEl.innerHTML =
-        'تعذّر عرض الملزمة.<br>تأكد من رفع ملف الملزمة باسم <strong>math6.pdf</strong> في نفس المستودع.';
-    });
+    document.getElementById('reload-viewer').addEventListener('click', loadViewer);
+    loadViewer();
   </script>
 </body>
 </html>
