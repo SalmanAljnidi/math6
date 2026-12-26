@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملزمة رياضيات الصف السادس الابتدائي - الفصل الدراسي الأول</title>
+  <title>حل أسئلة منتصف الفصل ونهاية الفصل - رياضيات سادس ابتدائي ف١</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -36,21 +36,22 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
-      padding: 1.5rem 1rem;
+      padding: 1.6rem 1rem;
       text-align: center;
       box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
     }
 
     header h1 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
-      margin-bottom: 0.35rem;
+      line-height: 1.5;
+      margin-bottom: 0.4rem;
     }
 
     header p {
       font-size: 1rem;
       opacity: 0.92;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
 
     .header-actions {
@@ -220,7 +221,7 @@
     }
 
     @media (max-width: 600px) {
-      header h1 { font-size: 1.3rem; }
+      header h1 { font-size: 1.2rem; }
       .viewer-container { height: 72vh; min-height: 460px; }
     }
   </style>
@@ -228,12 +229,12 @@
 <body>
 
   <header>
-    <h1>ملزمة رياضيات الصف السادس الابتدائي</h1>
-    <p>الفصل الدراسي الأول — تصفح مباشر وتحميل بصيغة PDF</p>
+    <h1>حل أسئلة منتصف الفصل ونهاية الفصل مع شرح فكرة السؤال</h1>
+    <p>مادة الرياضيات — الصف السادس الابتدائي — الفصل الدراسي الأول</p>
     <div class="header-actions">
-      <a href="math6.pdf" download="ملزمة_رياضيات_سادس_ف١.pdf" class="btn btn-download">
+      <a href="math6.pdf" download="حل_اختبارات_رياضيات_سادس_ف١.pdf" class="btn btn-download">
         <i class="fa-solid fa-download"></i>
-        تحميل الملزمة (PDF)
+        تحميل الملف (PDF)
       </a>
       <a href="math6.pdf" target="_blank" rel="noopener" class="btn btn-open">
         <i class="fa-solid fa-up-right-from-square"></i>
@@ -244,7 +245,7 @@
 
   <main>
     <div class="viewer-bar">
-      <span>تصفح الملزمة مباشرة بالأسفل</span>
+      <span>تصفح الحلول والشرح مباشرة بالأسفل</span>
       <button id="reload-viewer" class="reload-btn" type="button">
         <i class="fa-solid fa-rotate-right"></i>
         تحديث العرض
@@ -252,7 +253,7 @@
     </div>
 
     <div class="viewer-container">
-      <iframe id="pdf-frame" title="عرض ملزمة رياضيات الصف السادس"></iframe>
+      <iframe id="pdf-frame" title="حل أسئلة منتصف الفصل ونهاية الفصل - رياضيات الصف السادس الابتدائي"></iframe>
     </div>
   </main>
 
